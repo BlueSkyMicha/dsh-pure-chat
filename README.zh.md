@@ -1,5 +1,9 @@
 # dsh-pure-chat
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-pure-chat)](https://www.npmjs.com/package/dsh-pure-chat)
+[![GitHub](https://img.shields.io/badge/GitHub-BlueSkyMicha%2Fdsh--pure--chat-181717?logo=github)](https://github.com/BlueSkyMicha/dsh-pure-chat)
+
 给 [DeepSeek Harness](https://github.com/deepseek-ai) 的**纯聊天模式**：一个不带任何干活工具的会话模式（preset），右侧栏提供人设、温度与按需能力开关，并能把当前对话一键导进新的标准模式会话。
 
 English: [README.md](./README.md)
@@ -35,9 +39,18 @@ DSH 的标准会话带全套工具（文件、命令、联网、子代理……�
 
 ## 安装
 
-需要带 Web GUI 的 DeepSeek Harness。任选一种。
+需要带 Web GUI 的 DeepSeek Harness。任选一种。已发布到 npm：[`dsh-pure-chat`](https://www.npmjs.com/package/dsh-pure-chat)。
 
-### 1. 插件页安装
+### 1. 从 npm 安装（推荐）
+
+```bash
+cd C:\Users\<你>\.dsh\profiles\desktop
+pnpm add dsh-pure-chat
+```
+
+确认 profile 的 `cordis.patch.yml` 顶层已有本包 [`cordis.patch.yml`](./cordis.patch.yml) 里的两行（`pure-chat` 与 `preset-chat`），然后重启 DSH。下面的插件页 / 让 agent 安装方式会自动完成同样的步骤。
+
+### 2. 插件页安装
 
 打开 **插件** → 安装，填：
 
@@ -45,7 +58,7 @@ DSH 的标准会话带全套工具（文件、命令、联网、子代理……�
 github:BlueSkyMicha/dsh-pure-chat
 ```
 
-### 2. 让 agent 安装
+### 3. 让 agent 安装
 
 直接让对话里的 agent 装，或调用工具：
 
@@ -53,7 +66,7 @@ github:BlueSkyMicha/dsh-pure-chat
 plugin_manager install_bundle target="github:BlueSkyMicha/dsh-pure-chat"
 ```
 
-### 3. 本地目录安装
+### 4. 本地目录安装
 
 ```bash
 git clone https://github.com/BlueSkyMicha/dsh-pure-chat.git

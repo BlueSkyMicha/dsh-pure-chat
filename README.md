@@ -1,5 +1,9 @@
 # dsh-pure-chat
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-pure-chat)](https://www.npmjs.com/package/dsh-pure-chat)
+[![GitHub](https://img.shields.io/badge/GitHub-BlueSkyMicha%2Fdsh--pure--chat-181717?logo=github)](https://github.com/BlueSkyMicha/dsh-pure-chat)
+
 A **pure chat mode** for [DeepSeek Harness](https://github.com/deepseek-ai): a session preset with no work tools at all, a right-sidebar panel for the persona, temperature and a few on-demand capabilities, and a one-click hand-off that copies the conversation into a new standard-mode session.
 
 中文说明见 [README.zh.md](./README.zh.md)。
@@ -35,9 +39,18 @@ Paths are matched as `@path` or `@"path with spaces"`, relative to the session w
 
 ## Install
 
-Requires DeepSeek Harness with the Web GUI. Pick whichever path you like.
+Requires DeepSeek Harness with the Web GUI. Pick whichever path you like. Published on npm: [`dsh-pure-chat`](https://www.npmjs.com/package/dsh-pure-chat).
 
-### 1. Plugin manager UI
+### 1. From npm (recommended)
+
+```bash
+cd C:\Users\<you>\.dsh\profiles\desktop
+pnpm add dsh-pure-chat
+```
+
+Make sure the two rows from this package's [`cordis.patch.yml`](./cordis.patch.yml) (`pure-chat` and `preset-chat`) are present at the top level of the profile's `cordis.patch.yml`, then restart DSH. The GitHub install options below do the same thing through the plugin manager.
+
+### 2. Plugin manager UI
 
 Open **插件 (Plugins)** → install, and enter:
 
@@ -45,7 +58,7 @@ Open **插件 (Plugins)** → install, and enter:
 github:BlueSkyMicha/dsh-pure-chat
 ```
 
-### 2. From an agent session
+### 3. From an agent session
 
 Ask the agent to install the bundle, or call the tool directly:
 
@@ -53,7 +66,7 @@ Ask the agent to install the bundle, or call the tool directly:
 plugin_manager install_bundle target="github:BlueSkyMicha/dsh-pure-chat"
 ```
 
-### 3. From a local checkout
+### 4. From a local checkout
 
 ```bash
 git clone https://github.com/BlueSkyMicha/dsh-pure-chat.git
